@@ -1,0 +1,208 @@
+import {
+  Box,
+  Flex,
+  Heading,
+  HStack,
+  VStack,
+  Link,
+  IconButton,
+  useDisclosure,
+  Stack,
+  Text,
+  Divider,
+  Image,
+} from '@chakra-ui/react';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { HamburgerIcon, CloseIcon } from '@chakra-ui/icons';
+import LogoUCR from "../../Assets/FirmaUCR.png";
+
+function Header() {
+  const { isOpen, onOpen, onClose } = useDisclosure(); 
+  const location = useLocation(); 
+
+  const links = [
+    { label: 'Inicio', to: '/' },
+    { label: 'Alfabeto bribri', to: '/alfabeto' },
+    { label: 'Práctica', to: '/aprende' },
+    { label: 'Sobre este recurso', to: '/recurso' }, 
+    { label: 'Créditos', to: '/creditos' }, 
+    { label: 'Acerca del TC-625', to: '/tc-625' }, 
+  ];
+
+  const isActiveLink = (to) => location.pathname === to;
+
+  return (
+    <Box
+      bg="#00C0F3"
+      color="black"
+      boxShadow="0 4px 12px rgba(0, 93, 164, 0.15)"
+      position="sticky"
+      top="0"
+      zIndex="1000"
+      userSelect="none"
+      width="100%"
+    >
+      <Box maxW="100%" mx="auto" px={{ base: 4, md: 6, lg: 8 }}>
+        <Flex h={{ base: 20, md: 24 }} alignItems="center" justifyContent="space-between">
+          <HStack spacing={4} align="center" flex="1">
+            <Link
+              as={RouterLink}
+              to="/"
+              _hover={{ textDecoration: 'none', transform: 'scale(1.02)' }}
+              transition="all 0.2s ease"
+              color="black"
+            >
+              <HStack spacing={3}>
+                <Image
+                  src={LogoUCR}
+                  alt="Logo UCR"
+                  height="36px"
+                  objectFit="contain"
+                />
+                <VStack spacing={0} align="start">
+                  <Heading
+                    fontSize={{ base: "sm", md: "md", lg: "lg" }}
+                    fontWeight="bold"
+                    letterSpacing="tight"
+                    color="black"
+                  >
+                    Seˈ (uj)tö̀ shtók
+                  </Heading>
+                  <Text
+                    fontSize={{ base: "2xs", md: "xs", lg: "sm" }}
+                    color="black"
+                    fontWeight="medium"
+                  >
+                    Alfabeto bribri
+                  </Text>
+                </VStack>
+              </HStack>
+            </Link>
+
+            <HStack
+              as="nav"
+              spacing={0}
+              display={{ base: 'none', md: 'flex' }}
+              ml={6}
+            >
+              {links.map((link) => (
+                <Link
+                  key={link.to}
+                  as={RouterLink}
+                  to={link.to}
+                  px={3}
+                  py={2}
+                  mx={0.5}
+                  borderRadius="md"
+                  fontWeight="medium"
+                  fontSize={{ base: "xs", md: "sm", lg: "sm" }}
+                  position="relative"
+                  bg={isActiveLink(link.to) ? 'rgba(0,0,0,0.1)' : 'transparent'}
+                  color="black"
+                  _hover={{
+                    textDecoration: 'none',
+                    bg: 'rgba(0,0,0,0.1)',
+                    color: 'black',
+                    transform: 'translateY(-1px)'
+                  }}
+                  _active={{
+                    transform: 'translateY(0px)'
+                  }}
+                  transition="all 0.2s ease"
+                >
+                  {link.label}
+                  {isActiveLink(link.to) && (
+                    <Box
+                      position="absolute"
+                      bottom="-2px"
+                      left="50%"
+                      transform="translateX(-50%)"
+                      w="80%"
+                      h="2px"
+                      bg="black"
+                      borderRadius="full"
+                    />
+                  )}
+                </Link>
+              ))}
+            </HStack>
+          </HStack>
+
+          <IconButton
+            size="md"
+            icon={isOpen ? <CloseIcon boxSize={3} color="black" /> : <HamburgerIcon boxSize={4} color="black" />}
+            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+            display={{ md: 'none' }}
+            onClick={isOpen ? onClose : onOpen}
+            bg="rgba(0,0,0,0.1)"
+            border="1px solid rgba(0,0,0,0.2)"
+            color="black"
+            _hover={{
+              bg: 'rgba(0,0,0,0.2)',
+              transform: 'scale(1.05)'
+            }}
+            _active={{
+              transform: 'scale(0.95)'
+            }}
+            transition="all 0.2s ease"
+          />
+        </Flex>
+      </Box>
+
+      {isOpen && (
+        <Box
+          display={{ md: 'none' }}
+          bg="#00C0F3"
+          backdropFilter="blur(10px)"
+          borderTop="1px solid rgba(0,0,0,0.1)"
+        >
+          <Box maxW="100%" mx="auto" px={{ base: 4, md: 6, lg: 8 }}>
+            <Stack spacing={0} py={4}>
+              {links.map((link, index) => (
+                <Box key={link.to}>
+                  <Link
+                    as={RouterLink}
+                    to={link.to}
+                    display="block"
+                    px={4}
+                    py={2}
+                    fontSize="sm"
+                    fontWeight="medium"
+                    bg={isActiveLink(link.to) ? 'rgba(0,0,0,0.1)' : 'transparent'}
+                    color="black"
+                    _hover={{
+                      textDecoration: 'none',
+                      bg: 'rgba(0,0,0,0.1)',
+                      color: 'black',
+                      pl: 6
+                    }}
+                    onClick={onClose}
+                    transition="all 0.2s ease"
+                    position="relative"
+                  >
+                    <HStack justify="space-between">
+                      <Text color="black">{link.label}</Text>
+                      {isActiveLink(link.to) && (
+                        <Box
+                          w="4px"
+                          h="4px"
+                          bg="black"
+                          borderRadius="full"
+                        />
+                      )}
+                    </HStack>
+                  </Link>
+                  {index < links.length - 1 && (
+                    <Divider borderColor="rgba(0,0,0,0.1)" mx={4} />
+                  )}
+                </Box>
+              ))}
+            </Stack>
+          </Box>
+        </Box>
+      )}
+    </Box>
+  );
+}
+
+export default Header;
