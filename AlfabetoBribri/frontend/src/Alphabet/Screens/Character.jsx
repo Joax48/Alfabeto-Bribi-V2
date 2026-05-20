@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import {
   Box,
   Heading,
@@ -142,9 +142,23 @@ const renderHighlightedWord = (word) => {
 };
 
 
-const playAudio = (audioUrl) => {
-  new Audio(`${API_URL}/${audioUrl}`).play();
-};
+const audioRef = useRef(null);
+
+const playAudio = useCallback((audioUrl) => {
+  if (!audioRef.current) {
+    audioRef.current = new Audio();
+  }
+  audioRef.current.pause();
+  audioRef.current.src = `${API_URL}/${audioUrl}`;
+  audioRef.current.play().catch(() => {});
+}, []);
+
+useEffect(() => {
+  return () => {
+    audioRef.current?.pause();
+    audioRef.current = null;
+  };
+}, []);
 
   const capitalizeFirst = (text) => {
     if (!text) return "";
@@ -269,10 +283,6 @@ useEffect(() => {
   const handleTabChange = (i) => {
     const nextCat = INDEX_TO_CAT[i] ?? "vocal";
     navigate(`/alfabeto?cat=${nextCat}`);
-  };
-
-  const handleInterpretation = (id) => {
-    console.log("Ver interpretación de id:", id);
   };
 
   if (loading) {
@@ -423,8 +433,7 @@ useEffect(() => {
                         variant="ghost"
                         colorScheme="cyan"
                         size={{ base: "sm", md: "md" }}
-                        onClick={() => console.log("Ver interpretación de id:", word.id)}
-                      />
+                        />
                     </Tooltip>
                   </Box>
 

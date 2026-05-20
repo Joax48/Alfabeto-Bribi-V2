@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import {
   Box,
   VStack,
@@ -27,15 +27,13 @@ async function fetchQuestions(gameMode) {
       return [];
     }
 
-    const shuffled = Ejemplos.sort(() => Math.random() - 0.5);
+    const shuffled = shuffleArray(Ejemplos);
     const selected = shuffled.slice(0, 10);
 
     const questions = selected.map((correctItem) => {
-      const incorrectOptions = Ejemplos
-        .filter((item) => item.word !== correctItem.word)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3)
-        .map((item) => item.word);
+      const incorrectOptions = shuffleArray(
+        Ejemplos.filter((item) => item.word !== correctItem.word)
+      ).slice(0, 3).map((item) => item.word);
 
       let type = "image";
       let source = correctItem.image;
@@ -69,11 +67,17 @@ async function fetchQuestions(gameMode) {
 }
 
 function shuffleArray(array) {
-  return array.sort(() => Math.random() - 0.5);
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
 
 function GamePage() {
   const { gameMode } = useParams();
+  const navigate = useNavigate();
 
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -196,7 +200,7 @@ function GamePage() {
                 }}
                 _active={{ transform: "translateY(0)" }}
                 transition="all 0.2s ease"
-                onClick={() => (window.location.href = "/alfabeto")}
+                onClick={() => navigate("/alfabeto")}
               >
                 Alfabeto
               </Button>
@@ -212,7 +216,7 @@ function GamePage() {
                 fontSize="lg"
                 fontWeight="bold"
                 leftIcon={<Icon as={FaGamepad} />}
-                onClick={() => (window.location.href = "/aprende")}
+                onClick={() => navigate("/aprende")}
                 _hover={{
                   bg: "#FF4500",
                   transform: "translateY(-2px)",
