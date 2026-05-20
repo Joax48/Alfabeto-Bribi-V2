@@ -22,6 +22,7 @@ import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import Lottie from "lottie-react";
 import errorAnimation from "../../Assets/Error.json";
 import GraphemeSplitter from "grapheme-splitter";
+import { API_URL } from "../../api.js";
 
 const splitter = new GraphemeSplitter();
 const CAT_TO_INDEX = { vocal: 0, consonante: 1, tono: 2 };
@@ -142,7 +143,7 @@ const renderHighlightedWord = (word) => {
 
 
 const playAudio = (audioUrl) => {
-  new Audio(`http://localhost:3000/${audioUrl}`).play();
+  new Audio(`${API_URL}/${audioUrl}`).play();
 };
 
   const capitalizeFirst = (text) => {
@@ -173,7 +174,7 @@ const playAudio = (audioUrl) => {
 useEffect(() => {
   const fetchLetters = async () => {
     try {
-      const res = await fetch("http://localhost:3000/api/alfabeto");
+      const res = await fetch(`${API_URL}/api/alfabeto`);
       const data = await res.json();
       setAllLetters(sortLetters(data));
     } catch {
@@ -207,7 +208,7 @@ useEffect(() => {
 
     try {
       const res = await fetch(
-        `http://localhost:3000/api/ejemplos/${encodeURIComponent(decodedLetter)}`
+        `${API_URL}/api/ejemplos/${encodeURIComponent(decodedLetter)}`
       );
 
       const data = await res.json();
@@ -438,7 +439,7 @@ useEffect(() => {
                     px={{ base: 2, md: 4 }}
                   >
                     <Image
-                      src={`http://localhost:3000/${word.image}`}
+                      src={`${API_URL}/${word.image}`}
                       alt={`Imagen de ${word.word}`}
                       width={{ base: "70%", md: "85%" }}
                       height={{ base: "70%", md: "85%" }}

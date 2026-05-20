@@ -13,12 +13,13 @@ import {
   Progress,
 } from "@chakra-ui/react";
 import { FaFont, FaGamepad, FaArrowRight } from "react-icons/fa";
+import { API_URL } from "../../api.js";
 import QuestionDisplay from "../Components/QuestionDisplay";
 import OptionsList from "../Components/OptionsList";
 
 async function fetchQuestions(gameMode) {
   try {
-    const res = await fetch("http://localhost:3000/api/ejemplos");
+    const res = await fetch(`${API_URL}/api/ejemplos`);
     const Ejemplos = await res.json();
 
     if (!Ejemplos || Ejemplos.length === 0) {

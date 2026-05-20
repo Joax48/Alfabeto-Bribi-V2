@@ -1,4 +1,11 @@
 {
+  "name": "alfabeto-bribri",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:server": "npm run dev --prefix AlfabetoBribri/backend",
+    "dev:web": "npm run dev --prefix AlfabetoBribri/frontend"
+  },
   "dependencies": {
     "grapheme-splitter": "^1.0.4",
     "react-toastify": "^11.0.5"

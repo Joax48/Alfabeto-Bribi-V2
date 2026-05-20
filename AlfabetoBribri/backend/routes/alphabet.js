@@ -55,7 +55,7 @@ router.get("/ejemplos/:letter", async (req, res, next) => {
 // Obtener TODOS los ejemplos (para el juego)
 router.get("/ejemplos", async (req, res, next) => {
   try {
-      const BASE_URL = "http://localhost:3000";
+      const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
 
       const [rows] = await pool.query(
         "SELECT word, audio, image FROM Ejemplos"

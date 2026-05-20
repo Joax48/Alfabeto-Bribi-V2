@@ -4,6 +4,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import LetterCard from '../Components/LetterCard';
+import { API_URL } from '../../api.js';
 
 // Categorías en español para la URL y los Tabs
 const CAT_TO_INDEX = { vocal: 0, consonante: 1, tono: 2 };
@@ -43,7 +44,7 @@ function Alphabet() {
 useEffect(() => {
   const fetchLetters = async () => {
     try {
-      const res = await fetch("http://localhost:3000/api/alfabeto");
+      const res = await fetch(`${API_URL}/api/alfabeto`);
       const data = await res.json();
 
       const vowels = sortById(data.filter((d) => d.type === 'vowel'));

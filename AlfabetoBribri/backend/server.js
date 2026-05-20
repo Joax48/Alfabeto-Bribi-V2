@@ -18,14 +18,13 @@ app.use(
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 min
-  max: 1000, // máx 100 requests por IP
+  max: 100, // máx 100 requests por IP
 });
 app.use(limiter);
 
-//(IMPORTANTE: restringe en producción)
-app.use(cors({
-  origin: "http://localhost:5173",
-}));
+const CORS_ORIGIN = process.env.CORS_ORIGIN || "http://localhost:5173";
+
+app.use(cors({ origin: CORS_ORIGIN }));
 
 app.use(express.json());
 
@@ -33,7 +32,7 @@ app.use(express.json());
 app.use("/api", alphabetRoutes);
 app.use("/uploads", express.static("uploads", {
   setHeaders: (res) => {
-    res.set("Access-Control-Allow-Origin", "*");
+    res.set("Access-Control-Allow-Origin", CORS_ORIGIN);
   }
 }));
 
