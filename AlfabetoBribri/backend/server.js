@@ -20,7 +20,6 @@ const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 min
   max: 100, // máx 100 requests por IP
 });
-app.use(limiter);
 
 const CORS_ORIGIN = process.env.CORS_ORIGIN || "http://localhost:5173";
 
@@ -28,8 +27,8 @@ app.use(cors({ origin: CORS_ORIGIN }));
 
 app.use(express.json());
 
-// rutas
-app.use("/api", alphabetRoutes);
+// rutas — rate limit solo en /api, no en archivos estáticos
+app.use("/api", limiter, alphabetRoutes);
 app.use("/uploads", express.static("uploads", {
   setHeaders: (res) => {
     res.set("Access-Control-Allow-Origin", CORS_ORIGIN);
